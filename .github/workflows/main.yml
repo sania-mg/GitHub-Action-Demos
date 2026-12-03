@@ -2,11 +2,22 @@ name : Simple Workflow
 
 #Trigger
 on:
-  workflow_dispatch:  # trigger the workflow manually
+  workflow_dispatch: # trigger the workflow manually
+  push: 
 
 jobs:
+  # Job 1
   Hello-job:
-    runs-on : ubuntu-latest
+    runs-on : ubuntu-latest # Github -hosted runner
     steps:
       - name: Hello World
         run : echo "hello world"
+
+  # Job 2
+  echo-goodbye:
+    runs-on : windows-latest # Github-hosted runner
+    steps:
+      - name : Show OS
+        shell: bash
+        run: echo "The job is running on Windows runner."
+  
