@@ -19,5 +19,7 @@ jobs:
     steps:
       - name : Show OS
         shell: bash
-        run: echo "The job is running on Windows runner."
+        run: | #  Multi-Commands
+          echo "Multi-Line Commands."
+          echo "The job is running on Windows runner."
   
