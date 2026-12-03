@@ -1,0 +1,12 @@
+name : Simple Workflow
+
+#Trigger
+on:
+  workflow_dispatch:  # trigger the workflow manually
+
+jobs:
+  Hello-job:
+    runs-on : ubuntu-latest
+    steps:
+      - name: Hello World
+        run : echo "hello world"
