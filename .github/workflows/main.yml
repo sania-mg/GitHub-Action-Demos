@@ -11,10 +11,15 @@ jobs:
     runs-on : ubuntu-latest # Github -hosted runner
     steps:
       - name: Hello World
-        run : echo "hello world"
+        run : |
+             echo "hello world "
+             echo "Event name: ${{github.event_name}}"
+      - name: Setup Node.js environment
+        uses: actions/setup-node@v7.2.0
 
-  # Job 2
+  # Job 2 - condition
   echo-goodbye:
+    if: github.event_name == 'workflow_dispatch' 
     runs-on : windows-latest # Github-hosted runner
     steps:
       - name : Show OS
@@ -22,4 +27,5 @@ jobs:
         run: | #  Multi-Commands
           echo "Multi-Line Commands."
           echo "The job is running on Windows runner."
+          echo " Runner OS : $Runner_OS"
   
