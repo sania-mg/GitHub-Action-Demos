@@ -110,7 +110,7 @@ jobs:
   # DEPLOY
   # ==========================================================
   deploy:
-    if: github.event.label.name == 'ready-for-deployment'
+   # if: github.event.label.name == 'ready-for-deployment'
     
     name: Deploy to Azure Web App
 
