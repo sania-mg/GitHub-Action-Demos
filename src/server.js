@@ -16,7 +16,7 @@ const server = http.createServer((req, res) => {
 </head>
 <body>
   <h1>GitHub Actions Demo → Azure Web App</h1>
-  <p>This application was deployed using GitHub Actions.</p>
+  <p>This application was deployed using GitHub Actions and last modified on 4th Dec,2026.</p>
   <p>Environment: Azure App Service</p>
 </body>
 </html>
