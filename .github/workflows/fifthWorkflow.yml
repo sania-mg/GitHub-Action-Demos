@@ -3,9 +3,9 @@ name: Fifth Workflow - Deploy Node.js App to Azure Web App
 
 on:
   # Automatic deployment whenever code is pushed to main
-  push:
-    branches:
-      - main
+  pull_request: 
+    types: 
+      - labeled
 
   # Also allow manual execution from GitHub Actions
   workflow_dispatch:
@@ -28,7 +28,7 @@ jobs:
   # BUILD AND TEST
   # ==========================================================
   build:
-
+    
     name: Build and Test
 
     runs-on: ubuntu-latest
@@ -110,7 +110,8 @@ jobs:
   # DEPLOY
   # ==========================================================
   deploy:
-
+    if: github.event.label.name == 'released'
+    
     name: Deploy to Azure Web App
 
     # Deployment happens only after build/test succeeds
